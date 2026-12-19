@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tecnova | پشتیبانی آنلاین</title>
+<title>پشتیبانی کرم اکسورا</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
 <style>
 :root{color-scheme:dark;--bg:#080b0a;--panel:#101715;--line:#20352d;--green:#39f59a;--muted:#91a69b}
@@ -15,28 +15,28 @@ input:focus{border-color:var(--green)}.wrap{max-width:960px;margin:auto;padding:
 @media(max-width:680px){.wrap{padding:12px}.chat-layout{grid-template-columns:1fr}.list{max-height:180px}.chat{height:62vh}.top{gap:8px}.brand{font-size:18px}}
 
 /* Customer chat: familiar messenger layout */
-body.customer-mode{background:#0b141a;color:#eaf2f6}
+body.customer-mode{background:#e6ebef;color:#17212b}
 body.customer-mode .wrap{max-width:none;width:100%;padding:0;min-height:100dvh}
 body.customer-mode>.wrap>.top{display:none}
 body.customer-mode #app{min-height:100dvh}
 body.customer-mode #welcome{display:none}
 body.customer-mode .chat-layout{display:block;max-width:860px;margin:0 auto;padding:0}
 body.customer-mode .chat-layout>aside{display:none}
-body.customer-mode .chat{height:100dvh;min-height:500px;border:0;border-radius:0;padding:0;background:#0b141a;box-shadow:none;gap:0}
-body.customer-mode #chatTitle{min-height:66px;padding:12px 18px;background:#17232d;border-bottom:1px solid #263642;display:flex;align-items:center;gap:12px;justify-content:space-between}\nbody.customer-mode #customerAdminSwitch{padding:8px 11px;border:1px solid #3b5960;border-radius:10px;background:#20333d;color:#d9f5e9;font-size:11px;white-space:nowrap}
-body.customer-mode #chatTitle:before{content:"T";display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#1d9b70;color:white;font-weight:bold;font-size:20px}
-body.customer-mode #chatTitle strong{font-size:15px;color:#f5fbff}
-body.customer-mode #chatTitle .muted{display:block;color:#8bd9b2;font-size:11px;margin-top:4px}
-body.customer-mode .messages{padding:18px 14px;gap:9px;background-color:#0e1a22;background-image:radial-gradient(#21313b 0.7px,transparent .7px);background-size:18px 18px}
-body.customer-mode .bubble{max-width:min(78%,560px);padding:10px 13px;border-radius:16px 16px 16px 5px;background:#1b2a35;color:#edf5f8;box-shadow:0 1px 1px #0003;font-size:14px;line-height:1.8}
-body.customer-mode .bubble.mine{align-self:flex-end;background:#075e50;color:#effffb;border-radius:16px 16px 5px 16px}
-body.customer-mode .meta{color:#a9c1c8;font-size:10px;text-align:left}
-body.customer-mode .send{padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#17232d;border-top:1px solid #263642;align-items:center}
-body.customer-mode .send input{border:0;border-radius:24px;background:#263640;padding:14px 18px;color:#fff}
-body.customer-mode .send input:focus{box-shadow:0 0 0 1px #2a9d78}
-body.customer-mode .send button{border-radius:50%;width:48px;height:48px;padding:0;flex:0 0 48px;background:#1eaa80;color:white}
-body.customer-mode #chatStatus{padding:0 16px;margin:0;background:#17232d}
-body.customer-mode .empty{color:#a8bac4}
+body.customer-mode .chat{height:100dvh;min-height:500px;border:0;border-radius:0;padding:0;background:#dce5eb;box-shadow:none;gap:0}
+body.customer-mode #chatTitle{min-height:66px;padding:12px 18px;background:#527da3;border-bottom:1px solid #416b90;display:flex;align-items:center;gap:12px;justify-content:flex-start}
+body.customer-mode #chatTitle:before{content:"ا";display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#d9e8f2;color:#35617f;font-weight:bold;font-size:20px;flex:0 0 42px}
+body.customer-mode #chatTitle strong{font-size:15px;color:#fff}
+body.customer-mode #chatTitle .muted{display:block;color:#e0edf5;font-size:11px;margin-top:4px}
+body.customer-mode .messages{padding:18px 14px;gap:10px;background-color:#dce5eb;background-image:radial-gradient(#c5d2db 0.7px,transparent .7px);background-size:20px 20px}
+body.customer-mode .bubble{max-width:min(78%,560px);padding:10px 13px;border-radius:16px 16px 16px 5px;background:#fff;color:#17212b;box-shadow:0 1px 2px #0002;font-size:14px;line-height:1.8}
+body.customer-mode .bubble.mine{align-self:flex-end;background:#d7f7c2;color:#17212b;border-radius:16px 16px 5px 16px}
+body.customer-mode .meta{color:#71818c;font-size:10px;text-align:left}
+body.customer-mode .send{padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#f4f6f8;border-top:1px solid #d5dfe6;align-items:center}
+body.customer-mode .send input{border:1px solid #d6e0e7;border-radius:24px;background:#fff;padding:14px 18px;color:#17212b}
+body.customer-mode .send input:focus{box-shadow:0 0 0 1px #527da3}
+body.customer-mode .send button{border-radius:50%;width:48px;height:48px;padding:0;flex:0 0 48px;background:#527da3;color:white}
+body.customer-mode #chatStatus{padding:0 16px;margin:0;background:#f4f6f8}
+body.customer-mode .empty{color:#71818c}
 @media(max-width:680px){body.customer-mode .chat-layout{padding:0}body.customer-mode .chat{height:100dvh}body.customer-mode .messages{padding:14px 10px}body.customer-mode .bubble{max-width:88%}}
 </style></head>
 <body><div class="wrap">
@@ -66,7 +66,7 @@ async function boot(){client.auth.onAuthStateChange((event,s)=>{if(event==='SIGN
 function showGuest(){$('guest').classList.remove('hidden');$('auth').classList.add('hidden');$('app').classList.add('hidden');$('logout').classList.add('hidden')}
 function showAuth(){$('guest').classList.add('hidden');$('auth').classList.remove('hidden');$('app').classList.add('hidden');$('logout').classList.add('hidden')}
 async function enter(u){user=u;const {data:p,error}=await client.from('profiles').select('id,full_name,role').eq('id',u.id).maybeSingle();profile=p||null;document.body.classList.toggle('customer-mode',!staff());
-$('guest').classList.add('hidden');$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.toggle('hidden',!staff());$('welcome').textContent=(p?.full_name||u.user_metadata?.full_name||u.email||'مشتری')+(staff()?' — پنل پشتیبانی':' — گفتگوی پشتیبانی');
+$('guest').classList.add('hidden');$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.toggle('hidden',!staff());$('welcome').textContent=(p?.full_name||u.user_metadata?.full_name||u.email||'مشتری')+(staff()?' — پنل پشتیبانی':' — پشتیبانی کرم اکسورا');
 $('newChat').classList.toggle('hidden',staff());$('sideTitle').textContent=staff()?'درخواست‌های مشتریان':'گفتگوهای من';
 if(error)status('chatStatus','پروفایل بارگذاری نشد: '+error.message,true);
 await loadConversations();if(!staff()&&conversations.length===0)await createCustomerConversation();subscribeList();
@@ -74,7 +74,7 @@ await loadConversations();if(!staff()&&conversations.length===0)await createCust
 async function loadConversations(){let q=client.from('chat_conversations').select('*').order('last_message_at',{ascending:false});if(!staff())q=q.eq('customer_id',user.id);const {data,error}=await q;if(error){status('chatStatus','خطا در دریافت گفتگوها: '+error.message,true);return}conversations=data||[];renderList();if(!current&&conversations.length)await openConversation(conversations[0].id)}
 function renderList(){$('conversationList').innerHTML=conversations.length?conversations.map(c=>'<div class="conv '+(current?.id===c.id?'active':'')+'" data-id="'+c.id+'"><b>'+esc(staff()?c.customer_name:'پشتیبانی')+'</b><div class="muted">'+(staff()&&c.customer_phone?esc(c.customer_phone)+' · ':'')+time(c.last_message_at)+' · '+(c.status==='open'?'باز':'بسته')+'</div></div>').join(''):'<div class="empty">هنوز گفتگویی وجود ندارد.</div>';document.querySelectorAll('.conv').forEach(el=>el.onclick=()=>openConversation(el.dataset.id))}
 async function createCustomerConversation(){const {data,error}=await client.from('chat_conversations').insert({customer_id:user.id,customer_name:'مهمان '+user.id.slice(0,6)}).select().single();if(error){status('chatStatus','ساخت گفتگو ناموفق بود: '+error.message,true);return}conversations.unshift(data);renderList();await openConversation(data.id)}
-async function openConversation(id){current=conversations.find(c=>c.id===id);if(!current)return;renderList();$('chatTitle').innerHTML='<div><strong>'+esc(staff()?current.customer_name:'پشتیبانی تکنووا')+'</strong><span class="muted">'+(current.status==='open'?'آنلاین · پاسخ‌گویی پشتیبانی':'این گفتگو بسته شده است')+'</span></div>'+(staff()?'':'<button id="customerAdminSwitch" type="button">ورود مدیریت</button>');if(!staff())$('customerAdminSwitch').onclick=async()=>{await client.auth.signOut({scope:'local'});showAuth()};$('sendForm').classList.remove('hidden');await loadMessages();if(channel)client.removeChannel(channel);channel=client.channel('chat-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages',filter:'conversation_id=eq.'+id},payload=>appendMessage(payload.new)).subscribe()}
+async function openConversation(id){current=conversations.find(c=>c.id===id);if(!current)return;renderList();$('chatTitle').innerHTML='<div><strong>'+esc(staff()?current.customer_name:'پشتیبانی کرم اکسورا')+'</strong><span class="muted">'+(current.status==='open'?'آنلاین · پاسخ‌گویی پشتیبانی':'این گفتگو بسته شده است')+'</span></div>';$('sendForm').classList.remove('hidden');await loadMessages();if(channel)client.removeChannel(channel);channel=client.channel('chat-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages',filter:'conversation_id=eq.'+id},payload=>appendMessage(payload.new)).subscribe()}
 function appendMessage(m){if(document.querySelector('[data-message="'+m.id+'"]'))return;const div=document.createElement('div');div.className='bubble '+(m.sender_id===user.id?'mine':'');div.dataset.message=m.id;div.innerHTML=esc(m.body)+'<div class="meta">'+(m.sender_type==='admin'?'پشتیبانی':'مشتری')+' · '+time(m.created_at)+'</div>';$('messages').appendChild(div);$('messages').scrollTop=$('messages').scrollHeight}
 async function loadMessages(){if(!current)return;const {data,error}=await client.from('chat_messages').select('*').eq('conversation_id',current.id).order('created_at');if(error){status('chatStatus','خطا در دریافت پیام‌ها: '+error.message,true);return}const box=$('messages');const wasNearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<100;(data||[]).forEach(appendMessage);if(wasNearBottom)box.scrollTop=box.scrollHeight}
 $('newChat').onclick=async()=>{if(staff())return;const existing=conversations.find(c=>c.status==='open');if(existing){openConversation(existing.id);return}await createCustomerConversation()};
