@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tecnova | پشتیبانی آنلاین</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+<style>
+:root{color-scheme:dark;--bg:#080b0a;--panel:#101715;--line:#20352d;--green:#39f59a;--muted:#91a69b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#143326 0,#080b0a 45%);color:#effff6;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:13px 18px;background:var(--green);color:#04130b;font-weight:bold;cursor:pointer}button:disabled{opacity:.5;cursor:not--allowed}
+input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#080e0c;color:white;outline:none}
+input:focus{border-color:var(--green)}.wrap{max-width:960px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.brand{font-size:22px;font-weight:bold}.brand b{color:var(--green)}.muted{color:var(--muted);font-size:13px}
+.card{background:#0e1512;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 60px #0006}.auth{max-width:440px;margin:8vh auto}.field{margin:12px 0}.field label{display:block;margin-bottom:7px;font-size:13px;color:#b9ccc2}.row{display:flex;gap:10px}.row>*{flex:1}.hidden{display:none!important}
+.chat-layout{display:grid;grid-template-columns:280px 1fr;gap:14px}.list{max-height:70vh;overflow:auto}.conv{padding:13px;border-bottom:1px solid var(--line);cursor:pointer}.conv.active,.conv:hover{background:#15251e}.chat{height:70vh;display:flex;flex-direction:column}.messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:82%;padding:12px 14px;border-radius:16px;background:#1b2923;align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.mine{background:#0d5133;align-self:flex-end}.meta{font-size:10px;color:#b1c8bb;margin-top:6px}.send{display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--line)}.send input{flex:1}.status{margin:10px 0;color:var(--green);font-size:13px}.error{color:#ff8d8d}.empty{text-align:center;color:var(--muted);padding:40px 10px}
+@media(max-width:680px){.wrap{padding:12px}.chat-layout{grid-template-columns:1fr}.list{max-height:180px}.chat{height:62vh}.top{gap:8px}.brand{font-size:18px}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand">TECNO<b>VA</b> <span class="muted">| پشتیبانی آنلاین</span></div><button id="logout" class="hidden">خروج</button></header>
+<section id="auth" class="card auth"><h2>ورود به پشتیبانی</h2><p class="muted">برای شروع گفتگو وارد شوید یا حساب بسازید.</p>
+<div class="field"><label>ایمیل</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+<div class="field"><label>رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="حداقل ۶ کاراکتر"></div>
+<div class="row"><button id="login">ورود</button><button id="signup" style="background:#1b3026;color:#cffff0">ثبت‌نام</button></div><div id="authStatus" class="status"></div></section>
+<section id="app" class="hidden"><div id="welcome" class="muted" style="margin:10px 2px 16px"></div><div class="chat-layout">
+<aside class="card"><div class="row" style="align-items:center"><strong id="sideTitle">گفتگوها</strong><button id="newChat" class="hidden">گفتگوی جدید</button></div><div id="conversationList" class="list"></div></aside>
+<main class="card chat"><div id="chatTitle"><strong>گفتگو</strong></div><div id="messages" class="messages"><div class="empty">برای شروع یک گفتگو انتخاب کنید.</div></div><form id="sendForm" class="send hidden"><input id="messageInput" maxlength="5000" placeholder="پیام خود را بنویسید..." autocomplete="off"><button id="sendButton">ارسال</button></form><div id="chatStatus" class="status"></div></main>
+</div></section></div>
+<script>
+const SUPABASE_URL='https://zxgmopjsitxqaglipvjb.supabase.co';
+const SUPABASE_ANON_KEY='PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let user=null,profile=null,current=null,channel=null,conversations=[];
+const $=id=>document.getElementById(id);
+function status(id,msg,error=false){$(id).textContent=msg;$(id).className='status'+(error?' error':'')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function staff(){return !!profile&&['owner','manager','agent'].includes(profile.role)}
+function time(s){return new Date(s).toLocaleString('fa-IR',{hour:'2-digit',minute:'2-digit',month:'short',day:'numeric'})}
+async function boot(){const {data:{session}}=await client.auth.getSession();if(session)await enter(session.user);client.auth.onAuthStateChange((_e,s)=>{if(s&&!user)enter(s.user);if(!s){user=null;profile=null;showAuth()}})}
+function showAuth(){$('auth').classList.remove('hidden');$('app').classList.add('hidden');$('logout').classList.add('hidden')}
+async function enter(u){user=u;const {data:p,error}=await client.from('profiles').select('id,full_name,role').eq('id',u.id).maybeSingle();profile=p||null;
+$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');$('welcome').textContent=(p?.full_name||u.email)+(staff()?' — پنل پشتیبانی':' — گفتگوی پشتیبانی');
+$('newChat').classList.toggle('hidden',staff());$('sideTitle').textContent=staff()?'درخواست‌های مشتریان':'گفتگوهای من';
+if(error)status('chatStatus','پروفایل بارگذاری نشد: '+error.message,true);
+await loadConversations();subscribeList();
+}
+async function loadConversations(){let q=client.from('chat_conversations').select('*').order('last_message_at',{ascending:false});if(!staff())q=q.eq('customer_id',user.id);const {data,error}=await q;if(error){status('chatStatus','خطا در دریافت گفتگوها: '+error.message,true);return}conversations=data||[];renderList();if(!current&&conversations.length)await openConversation(conversations[0].id)}
+function renderList(){$('conversationList').innerHTML=conversations.length?conversations.map(c=>'<div class="conv '+(current?.id===c.id?'active':'')+'" data-id="'+c.id+'"><b>'+esc(staff()?c.customer_name:'پشتیبانی')+'</b><div class="muted">'+time(c.last_message_at)+' · '+(c.status==='open'?'باز':'بسته')+'</div></div>').join(''):'<div class="empty">هنوز گفتگویی وجود ندارد.</div>';document.querySelectorAll('.conv').forEach(el=>el.onclick=()=>openConversation(el.dataset.id))}
+async function openConversation(id){current=conversations.find(c=>c.id===id);if(!current)return;renderList();$('chatTitle').innerHTML='<strong>'+esc(staff()?current.customer_name:'گفتگو با پشتیبانی')+'</strong><span class="muted"> · '+(current.status==='open'?'در حال پیگیری':'بسته')+'</span>';$('sendForm').classList.remove('hidden');await loadMessages();if(channel)client.removeChannel(channel);channel=client.channel('chat-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages',filter:'conversation_id=eq.'+id},payload=>appendMessage(payload.new)).subscribe()}
+function appendMessage(m){if(document.querySelector('[data-message="'+m.id+'"]'))return;const div=document.createElement('div');div.className='bubble '+(m.sender_id===user.id?'mine':'');div.dataset.message=m.id;div.innerHTML=esc(m.body)+'<div class="meta">'+(m.sender_type==='admin'?'پشتیبانی':'مشتری')+' · '+time(m.created_at)+'</div>';$('messages').appendChild(div);$('messages').scrollTop=$('messages').scrollHeight}
+async function loadMessages(){const {data,error}=await client.from('chat_messages').select('*').eq('conversation_id',current.id).order('created_at');if(error){status('chatStatus','خطا در پیام‌ها: '+error.message,true);return}$('messages').innerHTML='';(data||[]).forEach(appendMessage);$('messages').scrollTop=$('messages').scrollHeight}
+$('newChat').onclick=async()=>{if(staff())return;const existing=conversations.find(c=>c.status==='open');if(existing){openConversation(existing.id);return}const {data,error}=await client.from('chat_conversations').insert({customer_id:user.id,customer_name:user.user_metadata?.full_name||user.email?.split('@')[0]||'مشتری'}).select().single();if(error){status('chatStatus','ساخت گفتگو ناموفق بود: '+error.message,true);return}conversations.unshift(data);renderList();openConversation(data.id)};
+$('sendForm').onsubmit=async e=>{e.preventDefault();const body=$('messageInput').value.trim();if(!body||!current)return;$('sendButton').disabled=true;const {error}=await client.from('chat_messages').insert({conversation_id:current.id,sender_id:user.id,sender_type:staff()?'admin':'customer',body});$('sendButton').disabled=false;if(error){status('chatStatus','ارسال نشد: '+error.message,true);return}$('messageInput').value='';status('chatStatus','پیام ارسال شد.');};
+function subscribeList(){client.channel('chat-list-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'chat_conversations'},()=>loadConversations()).subscribe()}
+$('login').onclick=async()=>{status('authStatus','در حال ورود...');const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)status('authStatus',error.message,true);else await enter(data.user)};
+$('signup').onclick=async()=>{status('authStatus','در حال ساخت حساب...');const {data,error}=await client.auth.signUp({email:$('email').value.trim(),password:$('password').value});if(error)status('authStatus',error.message,true);else if(data.session)await enter(data.user);else status('authStatus','ثبت‌نام انجام شد. ایمیل را برای تأیید بررسی کنید.')};
+$('logout').onclick=async()=>{await client.auth.signOut();location.reload()};
+if(SUPABASE_ANON_KEY.startsWith('PASTE_')){status('authStatus','برای فعال‌سازی، کلید Publishable یا anon پروژه باید در تنظیمات کد قرار بگیرد.',true)}else boot();
+</script></body></html>
