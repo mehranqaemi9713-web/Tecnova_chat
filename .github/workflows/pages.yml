@@ -5,7 +5,7 @@ on:
     paths:
       - 'index.html'
       - '.github/workflows/pages.yml'
-  workflow_dispatch:
+  workflow_dispatch
 permissions:
   contents: read
   pages: write
@@ -24,6 +24,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
