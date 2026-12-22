@@ -84,5 +84,5 @@ $('login').onclick=async()=>{status('authStatus','در حال ورود...');cons
 $('adminMode').onclick=e=>{e.preventDefault();showAuth()};$('backGuest').onclick=async e=>{e.preventDefault();const {data:{session}}=await client.auth.getSession();if(session)await client.auth.signOut({scope:'local'});await startCustomerSession()};
 $('logout').onclick=async()=>{await client.auth.signOut({scope:'local'});await startCustomerSession()};
 setInterval(()=>{if(user&&current&&!document.hidden)loadMessages()},3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&current)loadMessages()});
-if(SUPABASE_ANON_KEY.startsWith('PASTE_')){status('guestStatus','کلید Publishable پروژه تنظیم نشده است.',true)}else boot();
+if(SUPABASE_ANON_KEY.startsWith('PASTE_')){status('guestStatus','کلید Publishable پروژه تنظیم نشده است.',true)}else if(new URLSearchParams(location.search).get('admin')==='1'){showAuth()}else boot();
 </script></body></html>
